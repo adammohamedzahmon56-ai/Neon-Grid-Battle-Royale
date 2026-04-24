@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ultimate XO Championship</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div id="scr-home">
+            <h1 class="game-title">Neon Grid</h1>
+            <div style="font-size: 6rem; color: var(--neon-blue); text-shadow: var(--neon-shadow); margin-bottom: 40px;">XXO</div>
+            <button class="btn" onclick="startFlow(true)">1 Player (Smart AI)</button>
+            <button class="btn" onclick="startFlow(false)">2 Players</button>
+        </div>
+
+        <div id="scr-rounds" class="hidden">
+            <h1 class="game-title">Select Rounds</h1>
+            <p>Target score to win the match</p>
+            <div class="rounds-grid">
+                <div class="round-card" onclick="setTarget(1)">1</div>
+                <div class="round-card" onclick="setTarget(3)">3</div>
+                <div class="round-card" onclick="setTarget(5)">5</div>
+                
+            </div>
+            <button class="btn" onclick="showScreen('home')">Back</button>
+        </div>
+
+        <div id="scr-names" class="hidden">
+            <h1 class="game-title">Players Info</h1>
+            <input type="text" id="p1-in" placeholder="Enter Player 1 Name (O)">
+            <div id="p2-group">
+                <input type="text" id="p2-in" placeholder="Enter Player 2 Name (X)">
+            </div>
+            <button class="btn" style="width: 100%; max-width: 400px;" onclick="initGame()">START GAME</button>
+        </div>
+
+        <div id="scr-game" class="hidden">
+            <div class="score-header">
+                <div class="player-info">
+                    <span class="symbol" style="color: var(--neon-blue);">X</span>
+                    <span class="name" id="display-x-name">Computer</span>
+                    <span class="val" id="score-x">0</span>
+                </div>
+                <div style="font-size: 1.5rem; opacity: 0.3;">VS</div>
+                <div class="player-info">
+                    <span class="symbol" style="color: var(--neon-yellow);">O</span>
+                    <span class="name" id="display-o-name">Player 1</span>
+                    <span class="val" id="score-o">0</span>
+                </div>
+            </div>
+
+            <div class="game-layout">
+                <div class="board" id="board">
+                    <div class="cell" data-i="0"></div><div class="cell" data-i="1"></div><div class="cell" data-i="2"></div>
+                    <div class="cell" data-i="3"></div><div class="cell" data-i="4"></div><div class="cell" data-i="5"></div>
+                    <div class="cell" data-i="6"></div><div class="cell" data-i="7"></div><div class="cell" data-i="8"></div>
+                </div>
+            </div>
+            <p id="target-info" style="margin-top: 25px; color: var(--neon-yellow); opacity: 0.7;">Target Score: 3</p>
+        </div>
+    </div>
+
+    <div class="modal" id="win-modal">
+        <div class="modal-content">
+            <div style="font-size: 5rem; margin-bottom: 20px;">🏆</div>
+            <h1 class="modal-winner" id="winner-msg">Winner is Name!</h1>
+            <button class="btn" onclick="location.reload()">MAIN MENU</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
